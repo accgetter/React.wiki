@@ -186,9 +186,63 @@ render() {
 }
 ```
 
-Just like in JavaScript, it is up to you to choose an appropriate style based on what you and your team consider more readable. Also remember that whenever conditions become too complex, it might be a good time to extract a component.
 JavaScriptのように、 もっと読みやすくするために適切なスタイルをどのように選ぶかはあなた次第です。  
-また、条件は複雑になりやすいことを忘れないでください。
+また、条件は複雑になりやすいことを忘れないでください。 それはコンポーネントを引き抜く良いタイミングです。
 
 
 
+## レンダリングにおけるコンポーネントの防止
+In rare cases you might want a component to hide itself even though it was rendered by another component. To do this return null instead of its render output.
+
+In the example below, the <WarningBanner /> is rendered depending on the value of the prop called warn. If the value of the prop is false, then the component does not render:
+
+まれに、他のコンポーネントに描画されたとはいえ、表示したくないケースがあると思います。
+そうするには描画する代わりにreturn nullします。
+下記の例では、<WarningBanner /> がwarnと呼ばれるpropの値によって描画されます。
+もし、その値がfalseならコンポーネントを表示しないようにします:
+
+```
+function WarningBanner(props) {
+  if (!props.warn) {
+    return null;
+  }
+
+  return (
+    <div className="warning">
+      Warning!
+    </div>
+  );
+}
+
+class Page extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {showWarning: true}
+    this.handleToggleClick = this.handleToggleClick.bind(this);
+  }
+
+  handleToggleClick() {
+    this.setState(prevState => ({
+      showWarning: !prevState.showWarning
+    }));
+  }
+
+  render() {
+    return (
+      <div>
+        <WarningBanner warn={this.state.showWarning} />
+        <button onClick={this.handleToggleClick}>
+          {this.state.showWarning ? 'Hide' : 'Show'}
+        </button>
+      </div>
+    );
+  }
+}
+
+ReactDOM.render(
+  <Page />,
+  document.getElementById('root')
+);
+```
+コンポーネントのrenderメドッドからnullを返してもコンポーネントのライフサイクルメソッドの発生を止められません。
+インスタンスの為に、componentWillUpdate と componentDidUpdate が依然として呼ばれてしまいます。
