@@ -20,8 +20,9 @@ Below, we loop through the numbers array using the Javascript map() function. We
 
 要素のコレクションを作って、JSX内の{}に含めることができます。
 以下は、Javascriptのmap()を使って数値の配列をループさせます。
-<li>タグを都度返却します。
+`<li>`タグを都度返却します。
 最終的に、結果として要素の配列をlistItem変数にアサインします。:
+
 ```
 const numbers = [1, 2, 3, 4, 5];
 const listItems = numbers.map((number) =>
@@ -97,6 +98,7 @@ Keys help React identify which items have changed, are added, or are removed. Ke
 
 KeyはReactが追加なり、削除なり、変更されたitemを認識するために必要です。
 Keyは要素に安定的なidを持たせるために、配列の中で要素に付与すべきです。
+
 ```
 const numbers = [1, 2, 3, 4, 5];
 const listItems = numbers.map((number) =>
