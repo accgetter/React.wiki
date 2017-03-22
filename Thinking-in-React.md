@@ -314,6 +314,6 @@ Reactは、このデータフローを明示的にして、プログラムの仕
 <!-- Hopefully, this gives you an idea of how to think about building components and applications with React. While it may be a little more typing than you're used to, remember that code is read far more than it's written, and it's extremely easy to read this modular, explicit code. As you start to build large libraries of components, you'll appreciate this explicitness and modularity, and with code reuse, your lines of code will start to shrink. :) -->
 
 願わくば、Reactを使ってコンポーネントやアプリケーションを構築する方法を考えるアイデアとなってほしいです。  
-以前よりも少し多くタイピングするかもしれませんが、コードが書かれたものよりもはるかに読み込まれていることを覚えておいてください。  
+以前よりも少し多くタイピングするかもしれませんが、実際に書かれたコードよりもはるかに多くが読み込まれていることを覚えておいてください。  
 このモジュラと明示的なコードを読むのは非常に簡単です。あなたがコンポーネントの大きなライブラリを構築し始めると、  
 この明確さとモジュール性に感謝し、コードの再利用によって、コード行が縮小し始めるでしょう:)
