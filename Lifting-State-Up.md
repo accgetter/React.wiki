@@ -203,14 +203,14 @@ Reactでは、共有ステートは、コンポーネントの共通の祖先に
     const temperature = this.props.temperature;
 ```
 
-<!-- We know that [props are read-only](/react/docs/components-and-props.html#props-are-read-only). When the `temperature` was in the local state, the `TemperatureInput` could just call `this.setState()` to change it. However, now that the `temperature` is coming from the parent as a prop, the `TemperatureInput` has no control over it.
+<!-- We know that [props are read-only](https://facebook.github.io/react/docs/components-and-props.html#props-are-read-only). When the `temperature` was in the local state, the `TemperatureInput` could just call `this.setState()` to change it. However, now that the `temperature` is coming from the parent as a prop, the `TemperatureInput` has no control over it.
 
 In React, this is usually solved by making a component "controlled". Just like the DOM `<input>` accepts both a `value` and an `onChange` prop, so can the custom `TemperatureInput` accept both `temperature` and `onTemperatureChange` props from its parent `Calculator`.
 
 Now, when the `TemperatureInput` wants to update its temperature, it calls `this.props.onTemperatureChange`: -->
 
 
-[propsは参照しかできない](/react/docs/components-and-props.html#props-are-read-only)ことはご存知の通りです。 `temperature`がlocal state内にあった場合, その`TemperatureInput`は`this.setState()`をコールして変更する事ができます。  
+[propsは参照しかできない](https://facebook.github.io/react/docs/components-and-props.html#props-are-read-only)ことはご存知の通りです。 `temperature`がlocal state内にあった場合, その`TemperatureInput`は`this.setState()`をコールして変更する事ができます。  
 しかし`temperature`はpropとして親からくるし、その`TemperatureInput`は変更できない。  
 
 Reactでは, これは通常、"controlled"のコンポーネントを作る事で解決します。  
@@ -383,7 +383,7 @@ inputの一つはそのままで値を取得します。つまり、どのユー
 
 ## Lessons Learned
 
-<!-- There should be a single "source of truth" for any data that changes in a React application. Usually, the state is first added to the component that needs it for rendering. Then, if other components also need it, you can lift it up to their closest common ancestor. Instead of trying to sync the state between different components, you should rely on the [top-down data flow](/react/docs/state-and-lifecycle.html#the-data-flows-down).
+<!-- There should be a single "source of truth" for any data that changes in a React application. Usually, the state is first added to the component that needs it for rendering. Then, if other components also need it, you can lift it up to their closest common ancestor. Instead of trying to sync the state between different components, you should rely on the [top-down data flow](https://facebook.github.io/react/docs/state-and-lifecycle.html#the-data-flows-down).
 
 Lifting state involves writing more "boilerplate" code than two-way binding approaches, but as a benefit, it takes less work to find and isolate bugs. Since any state "lives" in some component and that component alone can change it, the surface area for bugs is greatly reduced. Additionally, you can implement any custom logic to reject or transform user input.
 
@@ -395,7 +395,7 @@ When you see something wrong in the UI, you can use [React Developer Tools](http
 Reactアプリケーションで変更されるデータには単一の"真実の資源"が必要です。  
 通常ステートは描画のために、コンポーネントに追加されます。  
 その時、他のコンポーネントもまたそれを必要とした場合は、同じ共通の祖先にリフトアップできます。  
-異なるコンポーネント間でステートを同期させる代わりに、[top-down data flow](/react/docs/state-and-lifecycle.html#the-data-flows-down)という方法もあります。
+異なるコンポーネント間でステートを同期させる代わりに、[top-down data flow](https://facebook.github.io/react/docs/state-and-lifecycle.html#the-data-flows-down)という方法もあります。
 
 ステートのリフティングは双方向バイディングアプローチよりも、決まり文句の記述が多いですが、メリットもあります。
 それはbugの発見と分離に有利な事です。ステートが幾つかのコンポーネントで"lives"で、そのコンポーネント自体で変更ができる時、表面的なバグは減らすことができます。さらに、拒否やユーザ入力を変形するロジックも実装できます。
@@ -406,4 +406,4 @@ Reactアプリケーションで変更されるデータには単一の"真実�
 
 なにかUIで不具合に遭遇した場合は、[React Developer Tools](https://github.com/facebook/react-devtools)を活用して原因となるコンポーネントが見つかるまで探しましょう。バグを突き止めるのに役立ちます。
 
-<img src="/react/img/docs/react-devtools-state.gif" alt="Monitoring State in React DevTools" width="100%">
+<img src="https://facebook.github.io/react/img/docs/react-devtools-state.gif" alt="Monitoring State in React DevTools" width="100%">
